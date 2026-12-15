@@ -518,11 +518,11 @@ function spin(){
   spinning=true;render();
   const n=list.length,seg=TAU/n,w=Math.floor(rnd()*n),f=0.15+rnd()*0.7;
   const target=mod(-(w+f)*seg,TAU);
-  const delta=mod(target-rot,TAU)+TAU*(still?0:6+Math.floor(rnd()*3));
-  const start=rot,dur=still?300:5200+rnd()*1200,t0=performance.now();
+  const delta=mod(target-rot,TAU)+TAU*(still?0:4);
+  const start=rot,dur=still?300:900+rnd()*200,t0=performance.now();
   let lastSeg=Math.floor(mod(-rot,TAU)/seg);
     function step(now){
-    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);
+    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
     rot=start+delta*e;draw();
     const sIdx=Math.floor(mod(-rot,TAU)/seg);
     if(sIdx!==lastSeg){lastSeg=sIdx;tick()}
